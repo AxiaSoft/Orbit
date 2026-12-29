@@ -10,8 +10,8 @@ const server=createServer((req,res)=>{
  let pathname;
  try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname)}catch{res.writeHead(400).end();return;}
  if(pathname==='/favicon.ico'){res.writeHead(204).end();return;}
- if(!pathname.startsWith('/MobinaSite/')){res.writeHead(404).end();return;}
- let relative=pathname.slice('/MobinaSite/'.length)||'index.html';
+ if(!pathname.startsWith('/Orbit/')){res.writeHead(404).end();return;}
+ let relative=pathname.slice('/Orbit/'.length)||'index.html';
  let file=resolve(root,relative);
  if(!file.startsWith(`${root}${sep}`)&&file!==resolve(root,'index.html')){res.writeHead(403).end();return;}
  try{if(statSync(file).isDirectory())file=resolve(file,'index.html')}catch{file=resolve(root,'index.html')}
@@ -25,7 +25,7 @@ try{
  page.on('dialog',dialog=>dialog.accept());
  page.on('pageerror',error=>pageErrors.push(error.message));
  page.on('response',response=>{if(response.status()>=400)badResponses.push(`${response.status()} ${response.url()}`)});
- await page.goto(`http://127.0.0.1:${address.port}/MobinaSite/`,{waitUntil:'networkidle'});
+ await page.goto(`http://127.0.0.1:${address.port}/Orbit/`,{waitUntil:'networkidle'});
  await page.getByRole('heading',{name:/Welcome back, Alex/}).waitFor();
  await page.locator('.demo-banner').getByText('Starter workspace',{exact:true}).waitFor();
  await page.locator('.local-storage-notice').getByText('Saved in this browser',{exact:true}).waitFor();
@@ -46,7 +46,7 @@ try{
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('orbit.github-pages.preferences')||'{}').language==='English');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),375,'the sample dashboard should fit a mobile viewport');
  const heroBackground=await page.locator('.hero-card').evaluate(element=>getComputedStyle(element).backgroundImage);
- assert(heroBackground.includes('/MobinaSite/hero-art.png'),'the public hero image should use the repository base path');
+ assert(heroBackground.includes('/Orbit/hero-art.png'),'the public hero image should use the repository base path');
 
  await page.getByRole('button',{name:'Open navigation'}).click();
  await page.locator('.sidebar .nav-item').getByText('Study Materials',{exact:true}).click();

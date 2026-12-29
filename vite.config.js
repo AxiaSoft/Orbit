@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
   const pagesBuild = (process.env.VITE_GITHUB_PAGES || env.VITE_GITHUB_PAGES) === 'true';
 
   return {
-    base: pagesBuild ? '/MobinaSite/' : '/',
+    base: pagesBuild ? '/Orbit/' : '/',
     plugins: [react()],
     build: {
       rollupOptions: {

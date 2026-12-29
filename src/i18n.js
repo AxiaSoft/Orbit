@@ -103,7 +103,7 @@ export const fa = {
   "Sample data included": "داده‌های نمونه گنجانده شده‌اند",
   "Full app deployment": "راه‌اندازی نسخه کامل برنامه",
   "GitHub repository": "مخزن GitHub",
-  "Open the MobinaSite GitHub repository in a new tab": "باز کردن مخزن GitHub برنامه در زبانه‌ای تازه",
+  "Open the Orbit GitHub repository in a new tab": "باز کردن مخزن GitHub برنامه در زبانه‌ای تازه",
   "Orbit study workspace": "فضای مطالعه اوربیت",
   "Made for the way you learn": "ساخته‌شده برای شیوه یادگیری شما",
   "A little help, always.": "همیشه کمی راهنمایی در دسترس است.",
